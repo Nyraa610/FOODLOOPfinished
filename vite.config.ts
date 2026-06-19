@@ -31,9 +31,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       tsConfigPaths(),
       tailwindcss(),
-      tanstackStart({
-        server: { entry: "server" },
-      }),
+      tanstackStart(),
       react(),
     ],
   };
