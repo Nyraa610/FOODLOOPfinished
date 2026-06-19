@@ -15,21 +15,26 @@ export default defineConfig(({ mode }) => {
     "";
 
   return {
-  server: {
-    port: 8080,
-    host: true,
-  },
-  define: {
-    "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(supabaseUrl),
-    "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(supabasePublishableKey),
-  },
-  plugins: [
-    tsConfigPaths(),
-    tailwindcss(),
-    tanstackStart({
-      server: { entry: "server" },
-    }),
-    react(),
-  ],
+    base: "/", // Assure que les routes fonctionnent correctement
+    build: {
+      outDir: "dist", // Définir le répertoire de sortie
+      emptyOutDir: true, // Nettoie le répertoire avant de construire
+    },
+    server: {
+      port: 8080,
+      host: true,
+    },
+    define: {
+      "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(supabaseUrl),
+      "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(supabasePublishableKey),
+    },
+    plugins: [
+      tsConfigPaths(),
+      tailwindcss(),
+      tanstackStart({
+        server: { entry: "server" },
+      }),
+      react(),
+    ],
   };
 });
